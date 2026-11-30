@@ -86,4 +86,12 @@ check('All historical leaders use supplied names',"historicLeaders.every(n=>[...
 check('No sample rider is also leading or a demo account',"seed().rides.every(r=>r.bookings.every(b=>!names.includes(b.name)&&!Object.values(people).some(p=>p.name===b.name)))",true);
 check('Legacy historical names map to supplied names',"Object.values(historicLeaderAliases).every(n=>historicLeaders.includes(n))",true);
 check('Awards disclose unverified illustrative lead assignments',"renderReports().includes('Leader assignments are illustrative')",true);
+check('Default start explicitly labelled',"rideStartLocation(seed().rides[0]).includes('Start location:')&&rideStartLocation(seed().rides[0]).includes('Hare &amp; Hounds')",true);
+check('Default start links to supplied map',"rideStartLocation(seed().rides[0]).includes('https://maps.app.goo.gl/d6bYdDutXB7h6Ko97')",true);
+check('Alternative start replaces default',"rideStartLocation({location:'Alternative meeting point'}).includes('Alternative meeting point')&&!rideStartLocation({location:'Alternative meeting point'}).includes('maps.app')",true);
+check('Ride listing shows start before description',"let card=rideCard(seed().rides[0]);card.indexOf('Start location:')>=0&&card.indexOf('Start location:')<card.indexOf('ride-description')",true);
+run("state=seed();role='member';booking(state.rides[0])");
+check('Booking confirmation dialog includes start',"document.getElementById('modal').innerHTML.includes('Start location:')",true);
+run("manage(state.rides[0])");
+check('Manage booking includes start',"document.getElementById('modal').innerHTML.includes('Start location:')",true);
 console.log(count+' logic tests passed');
