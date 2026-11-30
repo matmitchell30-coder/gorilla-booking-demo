@@ -118,4 +118,10 @@ check('Sorting does not mutate stored rides',"let sortedInput=seed().rides;sortR
 check('Unknown speeds appear after stated speeds',"sortRidesBySpeed([{speed:'Social'},{speed:'16 mph'},{speed:''}])[0].speed",'16 mph');
 run("state=seed();role='member';view='rides';render()");
 check('Member listing uses sorted order',"let listing=renderRides();listing.indexOf('Peter Conlin (')<listing.indexOf('Graeme Garrett (')||listing.indexOf('alt=\"No leader photo supplied\"')>=0||listing.indexOf('>Peter Conlin <')<listing.indexOf('>Graeme Garrett <')",true);
+check('Paul Astin ride explicitly labelled Gravel/MTB',"seed().rides.find(r=>r.leader==='Paul Astin').speed",'Gravel/MTB');
+check('Gravel/MTB appears in ride card subheading',"rideCard(seed().rides[2]).includes('90 minutes · Gravel/MTB · 17 miles')",true);
+check('Gravel/MTB remains unranked by speed',"advertisedPace({speed:'Gravel/MTB'})",null);
+check('Gravel/MTB stays at bottom of session',"sortRidesBySpeed(seed().rides.filter(r=>r.sid==='thu')).at(-1).leader",'Paul Astin');
+run("state=seed();role='member';booking(state.rides[2])");
+check('Booking dialog displays Gravel/MTB',"document.getElementById('modal').innerHTML.includes('Gravel/MTB')",true);
 console.log(count+' logic tests passed');
