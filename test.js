@@ -124,4 +124,13 @@ check('Gravel/MTB remains unranked by speed',"advertisedPace({speed:'Gravel/MTB'
 check('Gravel/MTB stays at bottom of session',"sortRidesBySpeed(seed().rides.filter(r=>r.sid==='thu')).at(-1).leader",'Paul Astin');
 run("state=seed();role='member';booking(state.rides[2])");
 check('Booking dialog displays Gravel/MTB',"document.getElementById('modal').innerHTML.includes('Gravel/MTB')",true);
+check('Exact standard speed options',"speedBands.join('|')",'12–14 mph|13–15 mph|14–16 mph|15–16 mph|16–17 mph|17–18 mph|18–19 mph|20–21 mph|21+ mph|Gravel/MTB');
+check('Default band selected',"speedBandSelect().includes('value=\"18–19 mph\" selected')",true);
+check('Existing band selected when editing',"speedBandSelect('16–17 mph').includes('value=\"16–17 mph\" selected')",true);
+check('Legacy speed requires explicit standard selection',"speedBandSelect('19–20 mph').includes('disabled selected')&&!speedBands.includes('19–20 mph')",true);
+check('Off-road option retained',"speedBandSelect('Gravel/MTB').includes('value=\"Gravel/MTB\" selected')",true);
+check('All fresh demo rides use standard bands',"seed().rides.every(r=>speedBands.includes(r.speed))",true);
+check('21+ sorts ahead of 20–21',"sortRidesBySpeed([{speed:'20–21 mph'},{speed:'21+ mph'},{speed:'Gravel/MTB'}]).map(r=>r.speed).join('|')",'21+ mph|20–21 mph|Gravel/MTB');
+run("state=seed();role='admin';rideForm(state.sessions[0],state.rides[0])");
+check('Edit ride form contains speed dropdown',"document.getElementById('modal').innerHTML.includes('<select id=\"rs\" required>')",true);
 console.log(count+' logic tests passed');
