@@ -311,4 +311,14 @@ run("let priorCount=state.rides.length;for(const k of Object.keys(additionalDire
 check('Existing directory receives additions without losing previous edits',"state.rides.length===10&&isLeader('member')&&isLeader('brunoBrown')&&people.kateOMalley.name===\"Kate O'Malley\"",true);
 run("people.brunoBrown.leader=false;restoreDirectory()");
 check('Subsequent intentional permission changes persist',"!isLeader('brunoBrown')",true);
+run("state=seed();restoreDirectory();role='member';view='rides';render()");
+check('Demo roles sorted in requested hierarchy',"let ranks=sortedDemoRoles().map(([,p])=>demoRoleRank(p));ranks.every((n,i)=>i===0||n>=ranks[i-1])&&[...new Set(ranks)].join(',')==='0,1,2,3,4'",true);
+check('Mathew appears first in the role selector',"sortedDemoRoles()[0][1].name",'Mathew Mitchell');
+check('Names alphabetised within each hierarchy level',"let entries=sortedDemoRoles();entries.every(([,p],i)=>i===0||demoRoleRank(entries[i-1][1])!==demoRoleRank(p)||entries[i-1][1].name.localeCompare(p.name,'en-GB')<=0)",true);
+check('Selected role remains selected after sorting',"document.getElementById('role').value",'member');
+check('Hierarchy shown using requested role labels',"let markup=document.getElementById('role').innerHTML;demoRoleLabels.every(label=>markup.includes(label+' · '))",true);
+run("people.kateOMalley.leader=true;render()");
+check('Promoted member moves into leader hierarchy automatically',"demoRoleRank(people.kateOMalley)===1&&sortedDemoRoles().findIndex(([k])=>k==='kateOMalley')<sortedDemoRoles().findIndex(([k])=>k==='member')",true);
+run("state.clock='2027-01-02T00:00';render()");
+check('Expired ordinary memberships move to expired hierarchy',"demoRoleRank(people.member)",4);
 console.log(count+' logic tests passed');
