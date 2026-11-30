@@ -98,4 +98,12 @@ check('Default start uses short linked name only',"rideStartLocation({location:h
 check('Missing start defaults to Hare',"rideStartLocation({}).includes('>Hare &amp; Hounds</a>')",true);
 check('Alternative address remains complete',"rideStartLocation({location:'Other venue, 12 High Street'}).includes('Other venue, 12 High Street')",true);
 check('Full default address retained for calendar and future integrations',"seed().rides.every(r=>r.location===home)&&home.includes('B14 7JZ')",true);
+check('Forecast includes icon and condition',"forecastBadge(seed().sessions[0]).includes('weather-icon')&&forecastBadge(seed().sessions[0]).includes('Cloudy')",true);
+check('Forecast remains explicitly simulated',"forecastBadge(seed().sessions[1]).includes('(simulated)')",true);
+check('Legacy session gets sample condition',"forecastCondition({id:'sun'})",'partly-cloudy');
+check('Unknown session weather is not inferred from temperature',"forecastCondition({id:'new',temp:0})",'unknown');
+check('Rain icon responds to selected condition',"weatherIcon({condition:'rain'})!==weatherIcon({condition:'cloudy'})",true);
+check('Member ride listings display forecast icons',"renderRides().includes('forecast-tag')",true);
+run("role='admin';view='admin';run('weather:thu')");
+check('Admin can select simulated conditions',"document.getElementById('modal').innerHTML.includes('forecast-condition')",true);
 console.log(count+' logic tests passed');

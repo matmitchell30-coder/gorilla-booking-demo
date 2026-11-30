@@ -10,3 +10,5 @@
 .report-cancel{color:#98630c;font-weight:650}.report-table small.report-cancel{font-size:11px;white-space:normal}.report-cancel-marker{cursor:help}
 
 .ride-start-location{font-size:13px;line-height:1.55;margin:10px 0;color:var(--ink,#222)}.ride-start-location strong{font-weight:750}.ride-start-location a{color:inherit;text-decoration:underline;text-underline-offset:2px}.ride-copy .ride-start-location{margin:10px 0 8px}
+
+.forecast-tag,.forecast-reading{display:inline-flex;align-items:center;gap:7px}.weather-icon{width:20px;height:20px;flex:none;vertical-align:middle}.forecast-tag{white-space:normal}.forecast-source{opacity:.8}
