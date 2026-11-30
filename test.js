@@ -48,8 +48,10 @@ check('Saturday counts separately',`totals([{date:'2026-12-05',signups:5,cancell
 check('No attendance metric',`renderReports().includes('Bookings are not attendance')`,true);
 check('Member cannot render reporting',`role='member';renderReports().includes('Access unavailable')`,true);
 run("state=seed();role='admin';view='reports';reportFilters=defaultReportFilters();render()");
-check('Comparison defaults on',"reportFilters.showCompare",true);
+check('Comparison defaults off',"reportFilters.showCompare",false);
+check('Default chart excludes comparison',"!renderReports().includes('thu prior')&&!renderReports().includes('rep-compare')",true);
 check('Comparison toggle visible',"renderReports().includes('rep-show-compare')",true);
+run("reportChange({target:{id:'rep-show-compare',checked:true}})");
 check('Comparison on displays period comparison',"renderReports().includes('Compare periods')",true);
 run("reportChange({target:{id:'rep-show-compare',checked:false}})");
 check('Comparison off hides year selector',"!renderReports().includes('rep-compare')",true);

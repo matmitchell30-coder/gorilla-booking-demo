@@ -74,7 +74,7 @@ function dayBucket(r){return dayOf(r.date)===4?'thu':dayOf(r.date)===0?'sun':'ot
 function totals(rows){let result={thu:0,sun:0,other:0,total:0,leads:0,cancelled:0};for(let r of rows){if(r.cancelled){result.cancelled++;continue}let n=r.signups;result[dayBucket(r)]+=n;result.total+=n;result.leads++}return result}
 // Week 1 is Jan 1 through the first Sunday, then Monday–Sunday; last week clipped at Dec 31.
 function periods(year,grain){let out=[],first=year+'-01-01',last=year+'-12-31';if(grain==='month'){for(let m=0;m<12;m++){let d=new Date(Date.UTC(year,m,1)),end=new Date(Date.UTC(year,m+1,0));out.push({start:dateStr(d),end:dateStr(end),label:d.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})})}}else{let d=dateObj(first),i=1;while(dateStr(d)<=last){let end=new Date(+d+((7-d.getUTCDay())%7)*dayMs);if(dateStr(end)>last)end=dateObj(last);out.push({start:dateStr(d),end:dateStr(end),label:'W'+String(i++).padStart(2,'0')});d=new Date(+end+dayMs)}}return out}
-function defaultReportFilters(){let y=Number(state.clock.slice(0,4));return {year:y,compare:y-1,showCompare:true,grain:'week',periodA:'ytd',periodB:'ytd'}}
+function defaultReportFilters(){let y=Number(state.clock.slice(0,4));return {year:y,compare:y-1,showCompare:false,grain:'week',periodA:'ytd',periodB:'ytd'}}
 let reportFilters=defaultReportFilters();
 function reportYears(){let y=Number(state.clock.slice(0,4));return Array.from({length:Math.max(3,y-2024+1)},(_,i)=>2024+i).reverse()}
 function yearRows(year){return elapsedRows().filter(r=>r.date.startsWith(String(year)+'-'))}
