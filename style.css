@@ -12,3 +12,5 @@
 .ride-start-location{font-size:13px;line-height:1.55;margin:10px 0;color:var(--ink,#222)}.ride-start-location strong{font-weight:750}.ride-start-location a{color:inherit;text-decoration:underline;text-underline-offset:2px}.ride-copy .ride-start-location{margin:10px 0 8px}
 
 .forecast-tag,.forecast-reading{display:inline-flex;align-items:center;gap:7px}.weather-icon{width:20px;height:20px;flex:none;vertical-align:middle}.forecast-tag{white-space:normal}.forecast-source{opacity:.8}
+
+.forecast-countdown{display:flex;align-items:center;gap:6px;margin:7px 0 5px;font-size:13px;font-variant-numeric:tabular-nums}.forecast-countdown svg{flex:none}
