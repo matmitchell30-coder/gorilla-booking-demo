@@ -41,8 +41,8 @@ check('Cancelled rides do not add bookings or leads',`totals([{date:'2026-12-03'
 check('Future allocations excluded',`!yearRows(2026).some(r=>r.id==='r6')`,true);
 run(`state.clock='2026-12-03T18:31'`);
 check('Elapsed Thursday ride adds four signups',`yearRows(2026).find(r=>r.id==='r0').signups`,4);
-check('Elapsed leader allocation counted once',`leaderboard(2026).find(r=>r.name==='Graeme Garrett').total`,1);
-check('Cancelled leader allocation excluded',`state.rides[0].cancelled=true;!leaderboard(2026).some(r=>r.name==='Graeme Garrett')`,true);
+check('Elapsed leader allocation counted once',`leaderboard(2026).find(r=>r.name==='Graeme Garrett').total===totals(yearRows(2026).filter(r=>r.source==='synthetic'&&r.leader==='Graeme Garrett')).leads+1`,true);
+check('Cancelled leader allocation excluded',`state.rides[0].cancelled=true;leaderboard(2026).find(r=>r.name==='Graeme Garrett').total===totals(yearRows(2026).filter(r=>r.source==='synthetic'&&r.leader==='Graeme Garrett')).leads`,true);
 check('Leaderboard sorted',`leaderboard(2026).every((r,i,a)=>i===0||a[i-1].total>=r.total)`,true);
 check('Saturday counts separately',`totals([{date:'2026-12-05',signups:5,cancelled:false}]).other`,5);
 check('No attendance metric',`renderReports().includes('Bookings are not attendance')`,true);
@@ -74,4 +74,10 @@ check('Partial cancellation keeps signups and note',"reportCell(totals([{date:'2
 check('Sample historical full cancellation labelled',"reportCell(bucketRows(2026,'week').find(p=>p.label==='W25'),'thu').includes('Weather cancelled')",true);
 check('Sample historical weather totals positive',"totals(yearRows(2026)).weatherCancelled>0",true);
 check('Report includes weather cancellation metric',"renderReports().includes('Weather-cancelled rides')",true);
+check('Example roster uses supplied names',"seed().rides[0].bookings[0].name",'Julian Fawkes');
+check('Seeded riders are unique on each ride day',"let rs=seed().rides;['thu','sun'].every(day=>{let ns=rs.filter(r=>r.sid===day).flatMap(r=>r.bookings.map(b=>b.name));return ns.length===new Set(ns).size})",true);
+check('Sunday demo leader uses confirmed name',"people.leaderSunday.name==='James Brown'&&seed().rides[6].leader==='James Brown'",true);
+check('Synthetic history includes confirmed leader names',"demoHistory().some(r=>r.leader==='James Brown')",true);
+check('Awards explicitly labelled simulated',"renderReports().includes('simulated lead totals')",true);
+check('Real contact details not imported',"seed().rides.every(r=>r.bookings.every(b=>b.phone==='+44 7700 900100'&&b.contact==='Example contact'))",true);
 console.log(count+' logic tests passed');
