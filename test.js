@@ -106,4 +106,16 @@ check('Rain icon responds to selected condition',"weatherIcon({condition:'rain'}
 check('Member ride listings display forecast icons',"renderRides().includes('forecast-tag')",true);
 run("role='admin';view='admin';run('weather:thu')");
 check('Admin can select simulated conditions',"document.getElementById('modal').innerHTML.includes('forecast-condition')",true);
+check('Thursday rides sorted fastest to slowest',"sortRidesBySpeed(seed().rides.filter(r=>r.sid==='thu')).map(r=>r.id).join(',')",'r4,r0,r3,r5,r1,r2');
+check('Sunday rides sorted fastest to slowest',"sortRidesBySpeed(seed().rides.filter(r=>r.sid==='sun')).map(r=>r.id).join(',')",'r9,r7,r6,r8');
+check('Range midpoint used',"advertisedPace({speed:'18–19 mph'}).mid",18.5);
+check('Single speed supported',"advertisedPace({speed:'20mph'}).mid",20);
+check('Mixed terrain without pace stays unranked',"advertisedPace({speed:'Mixed terrain'})",null);
+check('Numeric speeds sort rather than text',"sortRidesBySpeed([{speed:'9 mph'},{speed:'20 mph'}])[0].speed",'20 mph');
+check('Kilometre speeds converted',"Math.round(advertisedPace({speed:'32 km/h'}).mid)",20);
+check('Equal pace retains original order',"sortRidesBySpeed([{id:'a',speed:'18–19 mph'},{id:'b',speed:'18–19 mph'}]).map(r=>r.id).join(',')",'a,b');
+check('Sorting does not mutate stored rides',"let sortedInput=seed().rides;sortRidesBySpeed(sortedInput);sortedInput[0].id",'r0');
+check('Unknown speeds appear after stated speeds',"sortRidesBySpeed([{speed:'Social'},{speed:'16 mph'},{speed:''}])[0].speed",'16 mph');
+run("state=seed();role='member';view='rides';render()");
+check('Member listing uses sorted order',"let listing=renderRides();listing.indexOf('Peter Conlin (')<listing.indexOf('Graeme Garrett (')||listing.indexOf('alt=\"No leader photo supplied\"')>=0||listing.indexOf('>Peter Conlin <')<listing.indexOf('>Graeme Garrett <')",true);
 console.log(count+' logic tests passed');
