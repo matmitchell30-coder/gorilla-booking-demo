@@ -80,7 +80,7 @@ check('Sunday demo leader uses confirmed name',"people.leaderSunday.name==='Jame
 check('Synthetic history includes confirmed leader names',"demoHistory().some(r=>r.leader==='James Brown')",true);
 check('Awards explicitly labelled simulated',"renderReports().includes('simulated lead totals')",true);
 check('Real contact details not imported',"seed().rides.every(r=>r.bookings.every(b=>b.phone==='+44 7700 900100'&&b.contact==='Example contact'))",true);
-check('All demo account names from supplied examples',"Object.values(people).every(p=>[...sampleRiderNames,...names,'Mathew Mitchell'].includes(p.name))",true);
+check('All demo account names from supplied examples',"Object.values(people).every(p=>[...sampleRiderNames,...names,'Mathew Mitchell',...Object.values(additionalDirectoryPeople).map(x=>x.name)].includes(p.name))",true);
 check('All seeded ride leaders use supplied names',"names.every(n=>[...sampleRiderNames,'Graeme Garrett','Lee Tandy','Paul Astin','Phil Hood','James Brown'].includes(n))",true);
 check('All historical leaders use supplied names',"historicLeaders.every(n=>[...sampleRiderNames,'Graeme Garrett','Lee Tandy','Paul Astin','Phil Hood','James Brown'].includes(n))",true);
 check('Sample rider belongs to demo directory and is not also leading',"seed().rides.every(r=>r.bookings.every(b=>!names.includes(b.name)&&Object.values(people).some(p=>p.name===b.name)))",true);
@@ -296,4 +296,19 @@ check('Legacy Amanda contact not inherited by Mathew',"state.profiles.amanda.con
 check('Legacy offer owner preserved',"state.volunteers.at(-1).key",'amanda');
 run("people.member.admin=true;restoreDirectory()");
 check('One-time migration does not undo subsequent authorised demo edits',"isAdmin('member')",true);
+run("state=seed();restoreDirectory();role='admin';view='directory';render()");
+check('Six supplied leaders are eligible',"['brunoBrown','robAnderson','davidMorton','stuBulloch','steveNelson','helenPike'].every(k=>isLeader(k)&&!isAdmin(k)&&directoryLeaders().includes(people[k].name))",true);
+check('Kate is ordinary active member',"people.kateOMalley.name===\"Kate O'Malley\"&&!isLeader('kateOMalley')&&!isAdmin('kateOMalley')&&membershipStatus(people.kateOMalley)==='Member'",true);
+check('Mathew remains sole default administrator',"Object.values(people).filter(p=>p.admin).map(p=>p.name).join(',')",'Mathew Mitchell');
+check('New names present in directory',"Object.values(additionalDirectoryPeople).every(p=>renderDirectory().includes(esc(p.name)))",true);
+run("rideForm(state.sessions[0])");
+check('New leaders appear in add ride dropdown, Kate does not',"let f=document.getElementById('modal').innerHTML;['Bruno Brown','Rob Anderson','David Morton','Stu Bulloch','Steve Nelson','Helen Pike'].every(n=>f.includes(n))&&!f.includes('Kate O')",true);
+run("role='helenPike';view='volunteer';render()");
+check('New leader can volunteer',"leaderCanVolunteer()&&document.getElementById('nav').innerHTML.includes('view:volunteer')",true);
+run("role='kateOMalley';view='rides';render()");
+check('Kate can book as member',"canBook(state.rides[0])===''&&!document.getElementById('nav').innerHTML.includes('view:volunteer')",true);
+run("let priorCount=state.rides.length;for(const k of Object.keys(additionalDirectoryPeople))delete state.directory[k];state.directory.member.leader=true;restoreDirectory()");
+check('Existing directory receives additions without losing previous edits',"state.rides.length===10&&isLeader('member')&&isLeader('brunoBrown')&&people.kateOMalley.name===\"Kate O'Malley\"",true);
+run("people.brunoBrown.leader=false;restoreDirectory()");
+check('Subsequent intentional permission changes persist',"!isLeader('brunoBrown')",true);
 console.log(count+' logic tests passed');
