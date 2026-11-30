@@ -80,7 +80,7 @@ check('Sunday demo leader uses confirmed name',"people.leaderSunday.name==='Jame
 check('Synthetic history includes confirmed leader names',"demoHistory().some(r=>r.leader==='James Brown')",true);
 check('Awards explicitly labelled simulated',"renderReports().includes('simulated lead totals')",true);
 check('Real contact details not imported',"seed().rides.every(r=>r.bookings.every(b=>b.phone==='+44 7700 900100'&&b.contact==='Example contact'))",true);
-check('All demo account names from supplied examples',"Object.values(people).every(p=>[...sampleRiderNames,...names].includes(p.name))",true);
+check('All demo account names from supplied examples',"Object.values(people).every(p=>[...sampleRiderNames,...names,'Mathew Mitchell'].includes(p.name))",true);
 check('All seeded ride leaders use supplied names',"names.every(n=>[...sampleRiderNames,'Graeme Garrett','Lee Tandy','Paul Astin','Phil Hood','James Brown'].includes(n))",true);
 check('All historical leaders use supplied names',"historicLeaders.every(n=>[...sampleRiderNames,'Graeme Garrett','Lee Tandy','Paul Astin','Phil Hood','James Brown'].includes(n))",true);
 check('Sample rider belongs to demo directory and is not also leading',"seed().rides.every(r=>r.bookings.every(b=>!names.includes(b.name)&&Object.values(people).some(p=>p.name===b.name)))",true);
@@ -284,4 +284,16 @@ check('Help tab available',"document.getElementById('nav').innerHTML.includes('v
 check('Help renders ordered steps',"renderHelp().includes('<ol><li>')&&renderHelp().includes('</li><li>')",true);
 run("people.admin.leader=true");
 check('Combined admin and leader sees all guides',"renderHelp().includes('Volunteer for a future date')&&renderHelp().includes('Grant or remove administrator permissions')",true);
+run("state=seed();restoreDirectory();role='admin';view='directory';render()");
+check('Mathew is sole seeded administrator',"people.admin.name==='Mathew Mitchell'&&Object.values(people).filter(p=>p.admin).length===1",true);
+check('Amanda remains a member without admin permissions',"people.amanda.name==='Amanda Bracks Perrigo'&&!isAdmin('amanda')&&membershipStatus(people.amanda)==='Member'",true);
+check('Mathew retains normal ride eligibility',"canBook(state.rides[0])",'');
+check('Role selector names Mathew as administrator',"document.getElementById('role').innerHTML.includes('Administrator · Mathew Mitchell')",true);
+run("state.adminIdentityV1=false;state.directory.admin={name:'Amanda Bracks Perrigo',email:'admin@example.test',expires:'2027-01-01T00:00',membership:'member',admin:true};delete state.directory.amanda;state.directory.member.admin=true;state.profiles.admin={contact:'Legacy contact',phone:'+44 7700 900123',telephone:''};state.rides[0].bookings.push({id:'admin',name:'Amanda Bracks Perrigo',status:'confirmed'});state.volunteers.push({id:'legacy-offer',key:'admin',leader:'Amanda Bracks Perrigo',date:'2026-12-10'});restoreDirectory()");
+check('Existing browser migrates to sole administrator',"people.admin.name==='Mathew Mitchell'&&Object.values(people).filter(p=>p.admin).length===1&&state.adminIdentityV1",true);
+check('Legacy Amanda booking stays with Amanda',"mine(state.rides[0],'amanda')?.id==='amanda'&&!mine(state.rides[0],'admin')",true);
+check('Legacy Amanda contact not inherited by Mathew',"state.profiles.amanda.contact==='Legacy contact'&&state.profiles.admin.contact==='Example contact'",true);
+check('Legacy offer owner preserved',"state.volunteers.at(-1).key",'amanda');
+run("people.member.admin=true;restoreDirectory()");
+check('One-time migration does not undo subsequent authorised demo edits',"isAdmin('member')",true);
 console.log(count+' logic tests passed');

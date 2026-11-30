@@ -1,4 +1,4 @@
-# Gorilla Cycling Club ride booking prototype v0.4.21
+# Gorilla Cycling Club ride booking prototype v0.4.22
 
 [Open the deployed demo](https://gorilla-ride-booking-demo.vercel.app)
 
@@ -8,7 +8,7 @@
 - [Ride leader guide](docs/leader.md)
 - [Administrator guide](docs/admin.md)
 
-The in-app Help tab shows guides relevant to the selected demo account. Administrators and ride leaders retain member booking capabilities. Administrators can edit role permissions and membership status from Members & roles.
+The in-app Help tab shows guides relevant to the selected demo account. Administrators and ride leaders retain member booking capabilities. Administrators can edit role permissions and membership status from Members & roles. Mathew Mitchell is the sole administrator in the default demo directory.
 
 ## Demonstration limitations
 
