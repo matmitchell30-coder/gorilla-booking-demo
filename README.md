@@ -1,22 +1,27 @@
-# Gorilla Cycling Club ride booking prototype v0.4
+# Gorilla Cycling Club ride booking prototype v0.4.21
 
-Static, browser-only demonstrator; no build step or dependencies. Four sample leader names, photos and example descriptions are taken from supplied screenshots; remaining examples and all rider/contact data are fictional. Obtain club/photographer approval before sharing publicly. Fonts are approximations (Baloo 2 and Montserrat via Google Fonts); offline fallback fonts are supplied by the browser. Do not enter real personal data. There is no authentication or server-side database. The role switch is a demonstration, not an access control.
+[Open the deployed demo](https://gorilla-ride-booking-demo.vercel.app)
 
-## Run locally
-Open index.html directly or serve the folder using `python -m http.server 8000` and visit http://localhost:8000. Browser local storage retains changes; use Reset demo to clear them. The simulated time begins on Thursday 3 December 2026 at 10:05, during the booking overlap.
+## User guides
 
-## Deploy to Vercel
-Import a repository containing the files into a new Vercel project, select Other as the framework preset, leave the build command empty and use the root as the output directory. Or run `vercel` in this folder with an authenticated Vercel CLI, choosing a preview deployment. No environment variables are required. For the existing Vercel project, extract this package into the already linked application folder (retain its .vercel directory), then run `vercel --prod` there. Never deploy your Windows home directory.
+- [Member guide](docs/member.md)
+- [Ride leader guide](docs/leader.md)
+- [Administrator guide](docs/admin.md)
 
-## Demo scenarios
-- Member: book one Thursday ride and one Sunday ride; a second booking the same day is blocked. Check both declarations. Emergency details are prepopulated and editable. Cancel before the cutoff. Download an ICS file.
-- Trial and expired members: test membership eligibility at ride start.
-- Leader: select the Thursday or Sunday leader demo account; My rides shows the assigned ride roster and personal bookings together. Book a ride on another day without changing roles. A same-day booking remains blocked. No attendance check-in. Existing local v0.2 demo state is retained.
-- Admin: create a Saturday session and add rides, edit ride details, add/remove bookings after closure, change simulated weather, cancel a ride or a whole session, announce drop-in-and-ride, and view the activity log. Below 3°C triggers a warning; above 34°C is provisional.
-- Demo clock: test Monday 15:00, Thursday 10:00 and cutoffs 17:30 Thursday and 21:00 Saturday for the example sessions. The clock models local wall time only, not production GMT/BST handling.
+The in-app Help tab shows guides relevant to the selected demo account. Administrators and ride leaders retain member booking capabilities. Administrators can edit role permissions and membership status from Members & roles.
 
-## Deferred work before production
-Server-side authentication and verified membership entitlement/expiry (Squarespace access unavailable), secure data storage with transactional capacity/daily constraints, server-side permissions, privacy and data retention controls, actual weather forecasts at each ride location/time, email and calendar integrations, profile photograph uploads, reusable templates, secure backups and concurrency tests. PAYG and refunds are intentionally deferred pending committee confirmation. The demo uses an editable local browser state; it is not safe for live bookings, contact information or insurance records. It simulates release, cancellation and membership logic, not a live scheduling engine. Calendar download is a demo; Google Calendar links and actual delivery are not implemented. Club rules link points to public riding guidance; final declaration wording and exact rules page need approval. The demo is not an authorised club website.
+## Demonstration limitations
 
-## Administrator reporting (v0.4)
-Select Administrator > Reporting. The chart overlays Thursday and Sunday weekly or monthly signup totals for two calendar years; the period comparison supports separate periods, same-year comparisons and matching-date YTD. The awards leaderboard counts one lead allocation per elapsed, non-cancelled ride and handles ties. No physical attendance or actual leading is verified. Historical 2024–November 2026 aggregate data and names are generated fictional examples, retained in browser storage; the existing example rides are counted when their start time has passed. Cancelled and future rides are excluded from the historical totals. Upcoming bookings are shown separately. Week 1 runs from 1 January to the first Sunday, then Monday–Sunday with the final week clipped; these are not ISO week numbers. Future periods are blank and incomplete periods are labelled in comparisons. Chart CSV includes demo aggregates only. Actual historic data imports, persistent shared reporting database, audit-backed finalisation of past rides and production authorisation are deferred. Existing v0.3 booking state is retained, and Reset demo clears local changes.
+Static browser-only prototype; no authentication, actual membership verification or shared database. Supplied names and photos are illustrative; membership statuses, permissions, contact details, historical results and bookings are simulated. Obtain club and photographer approval before public circulation. Do not enter real personal information. Role selection is not security. Weather, notifications and clock are simulated. No PAYG, payments, waitlist, actual attendance or automatic calendar sync. All changes stay in local storage; Reset demo discards them.
+
+## Run and test
+
+Serve the root locally with `python -m http.server 8000` or open index.html. Run `node test.js` for dependency-free logic tests. The tests are not browser, concurrency or production security tests. The simulated clock begins Thursday 3 December 2026 at 10:05.
+
+## Deployment
+
+The existing GitHub main branch is linked to Vercel. Commits automatically trigger deployment. For a new deployment, import the repository as Other, with no build step and the root output directory. No environment variables are needed for the prototype. Never commit credentials or deploy a home directory.
+
+## Before production
+
+Implement server-side authentication, role and membership checks, verified Squarespace entitlement, database transactions and capacity constraints, privacy controls and retention, backup, secure roster access, real forecasts and notifications, integration and concurrency tests. Verify committee policies on safety thresholds, rules acceptance, trial and payment arrangements. The historical sample data is synthetic and must not be used for awards or decisions about actual members.

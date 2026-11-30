@@ -20,3 +20,5 @@
 .planning-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.planning-grid .card{margin:0}.planning-gap{background:#f9e8e8;color:#8e1720}.planning-date .actions,.volunteer-panel .actions{flex-wrap:wrap}.volunteer-panel{background:#f8f8f8;margin:12px 0}.planning-date .list{flex-wrap:wrap}
 
 .directory-group summary{cursor:pointer;padding:8px 0}.directory-group .list{flex-wrap:wrap}.directory-group .list button{flex:none}
+
+.help-guide details{border-top:1px solid #ddd;padding:12px 0}.help-guide summary{cursor:pointer}.help-guide li{margin:8px 0;line-height:1.5}.help-guide .muted{line-height:1.5}
