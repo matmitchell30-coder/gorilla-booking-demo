@@ -12,7 +12,7 @@ check('Dashboard offers Sunday booking shortcut',`renderLeader().includes('sessi
 run(`run('book:r7')`);element('contact').value='Leader demo contact';element('phone').value='+44 7700 900123';element('telephone').value='';element('medical').checked=true;element('rules').checked=true;run(`run('confirm:r7')`);
 check('Thursday leader Sunday booking confirmed',`Boolean(mine(state.rides[7]))`,true);
 check('Leader remains on combined dashboard',`view`,'leader');
-check('Thursday roster retained with Sunday booking',`renderLeader().includes('Participant list')&&renderLeader().includes('Avery Hill')`,true);
+check('Thursday roster retained with Sunday booking',`renderLeader().includes('Participant list')&&renderLeader().includes('Oli Cox')`,true);
 check('Leading does not consume bookable seat',`active(state.rides[0]).length`,4);
 check('Cannot make second Sunday booking',`canBook(state.rides[8])`,'Already booked or leading that day');
 run(`run('cancel:r7')`);
@@ -80,4 +80,10 @@ check('Sunday demo leader uses confirmed name',"people.leaderSunday.name==='Jame
 check('Synthetic history includes confirmed leader names',"demoHistory().some(r=>r.leader==='James Brown')",true);
 check('Awards explicitly labelled simulated',"renderReports().includes('simulated lead totals')",true);
 check('Real contact details not imported',"seed().rides.every(r=>r.bookings.every(b=>b.phone==='+44 7700 900100'&&b.contact==='Example contact'))",true);
+check('All demo account names from supplied examples',"Object.values(people).every(p=>[...sampleRiderNames,'Graeme Garrett','James Brown'].includes(p.name))",true);
+check('All seeded ride leaders use supplied names',"names.every(n=>[...sampleRiderNames,'Graeme Garrett','Lee Tandy','Paul Astin','Phil Hood','James Brown'].includes(n))",true);
+check('All historical leaders use supplied names',"historicLeaders.every(n=>[...sampleRiderNames,'Graeme Garrett','Lee Tandy','Paul Astin','Phil Hood','James Brown'].includes(n))",true);
+check('No sample rider is also leading or a demo account',"seed().rides.every(r=>r.bookings.every(b=>!names.includes(b.name)&&!Object.values(people).some(p=>p.name===b.name)))",true);
+check('Legacy historical names map to supplied names',"Object.values(historicLeaderAliases).every(n=>historicLeaders.includes(n))",true);
+check('Awards disclose unverified illustrative lead assignments',"renderReports().includes('Leader assignments are illustrative')",true);
 console.log(count+' logic tests passed');
