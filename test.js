@@ -94,4 +94,8 @@ run("state=seed();role='member';booking(state.rides[0])");
 check('Booking confirmation dialog includes start',"document.getElementById('modal').innerHTML.includes('Start location:')",true);
 run("manage(state.rides[0])");
 check('Manage booking includes start',"document.getElementById('modal').innerHTML.includes('Start location:')",true);
+check('Default start uses short linked name only',"rideStartLocation({location:home}).includes('>Hare &amp; Hounds</a>')&&!rideStartLocation({location:home}).includes('High Street')",true);
+check('Missing start defaults to Hare',"rideStartLocation({}).includes('>Hare &amp; Hounds</a>')",true);
+check('Alternative address remains complete',"rideStartLocation({location:'Other venue, 12 High Street'}).includes('Other venue, 12 High Street')",true);
+check('Full default address retained for calendar and future integrations',"seed().rides.every(r=>r.location===home)&&home.includes('B14 7JZ')",true);
 console.log(count+' logic tests passed');
